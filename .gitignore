@@ -1,0 +1,24 @@
+# generated output (reproducible)
+/build/
+web/dist/
+web/node_modules/
+node_modules/
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# blender backups and autosaves
+*.blend[0-9]
+*.blend[0-9][0-9]
+*.blend@
+*.autosave.blend
+
+# os / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+.idea/

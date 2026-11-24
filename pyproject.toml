@@ -1,0 +1,9 @@
+[project]
+name = "home-3d-walkthrough"
+version = "0.1.0"
+description = "Blender-to-web pipeline for an interactive home 3D walkthrough"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["core"]
+testpaths = ["tests"]
