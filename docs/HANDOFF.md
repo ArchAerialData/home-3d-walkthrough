@@ -163,3 +163,5 @@ use the Sites plugin available in the new editor, or standard static hosting.
 
 
 GitHub handoff verification: isolated clean-folder restoration rebuilt all 27 static output files byte-for-byte identical to the handoff bundle. Installed lockfile dependencies were reused; no existing build inputs were reused. Executable bundle and scene assets match Sites v31; duplicate license-credit lines were cleaned up and staging is now idempotent. Evidence: `handoff/release-evidence/clean-build.json`.
+
+A second check built from exact committed Git content and materialized LFS objects, with an empty build folder: all 53 inputs restored and the full build passed. Evidence: `handoff/release-evidence/committed-build.json`. Git normalizes text to LF; this is expected.
