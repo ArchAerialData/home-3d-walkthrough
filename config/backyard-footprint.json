@@ -1,0 +1,9 @@
+{
+  "basis": "Google Earth in-app ruler, 2026-11-26; imagery dated 2023-09-11; approximate visible fence lines, not a survey",
+  "rear_wall_to_fence_m": 9.51,
+  "rear_boundary_length_m": 15.85,
+  "side_return_length_m": 28.54,
+  "south_end_u_m": -0.24,
+  "front_return_length_m": 3.54,
+  "anchor": "Retain original rear-wall/patio datum and all house and furniture placements"
+}

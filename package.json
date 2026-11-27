@@ -1,0 +1,53 @@
+{
+  "name": "home-3d-walkthrough-pipeline",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "extract": "node scripts/build/extract_original.mjs",
+    "scene:prepare": "python scripts/build/prepare_scene.py",
+    "materials": "python scripts/build/upgrade_materials.py",
+    "export:materials": "python scripts/build/upgrade_materials.py --export-only",
+    "refine": "python scripts/build/refine_scene.py",
+    "export:refined": "python scripts/build/refine_scene.py --export-only",
+    "detail": "python scripts/build/detail_scene.py",
+    "export:detail": "python scripts/build/detail_scene.py --export-only",
+    "detail:promote": "python scripts/build/detail_scene.py --promote-verified",
+    "botanical": "python scripts/build/botanical_scene.py",
+    "export:botanical": "python scripts/build/botanical_scene.py --export-only",
+    "botanical:promote": "python scripts/build/botanical_scene.py --promote-verified",
+    "caillou": "python scripts/build/caillou_variant.py && python scripts/build/caillou_placement.py && python scripts/build/caillou_bottles.py && python scripts/build/caillou_exterior_doors.py",
+    "caillou:placement": "python scripts/build/caillou_placement.py",
+    "caillou:bottles": "python scripts/build/caillou_bottles.py",
+    "caillou:doors": "python scripts/build/caillou_exterior_doors.py",
+    "export:caillou": "python scripts/build/caillou_variant.py --export-only",
+    "test:detail-delivery": "node --test scripts/build/optimize_detail_delivery.test.mjs",
+    "verify:serve": "node scripts/build/serve_verification.mjs --port 4174",
+    "verify:visual": "node scripts/build/verify_roundtrip.mjs",
+    "verify:interactions": "node scripts/build/verify_interactions.mjs",
+    "verify:materials": "node scripts/build/verify_materials.mjs",
+    "verify:refinement": "node scripts/build/verify_refinement.mjs",
+    "test:material-viewer": "node --test scripts/build/material_uv_adapter.test.mjs scripts/build/material_asset_contract.test.mjs",
+    "test:extract": "node --test scripts/build/extract_original.test.mjs",
+    "patio:export": "python scripts/build/export_patio_delivery.py",
+    "web:assets": "node scripts/build/prepare_web_assets.mjs --stage botanical && node scripts/build/prepare_caillou_assets.mjs && node scripts/build/prepare_clarity_assets.mjs && node scripts/build/prepare_exterior_doors.mjs && node scripts/build/prepare_patio_assets.mjs && node scripts/build/prepare_lexus_assets.mjs && node scripts/build/prepare_context_assets.mjs && node scripts/build/prepare_bailey_assets.mjs && node scripts/build/prepare_captain_toad_assets.mjs",
+    "web:dev": "npm --prefix web run dev",
+    "web:build": "npm run web:assets && npm --prefix web run build",
+    "web:test": "npm --prefix web test",
+    "web:stage": "node scripts/build/stage_site_checkout.mjs",
+    "web:verify": "node scripts/build/verify_public_viewer.mjs",
+    "caillou:lexus": "python scripts/build/imported_lexus_delivery.py && node scripts/build/verify_imported_delivery.mjs",
+    "caillou:context": "python scripts/build/neighborhood_context.py",
+    "caillou:bailey": "python scripts/build/bailey_interiors.py",
+    "handoff:restore": "python scripts/build/restore_handoff.py",
+    "handoff:check": "python scripts/build/restore_handoff.py --check",
+    "web:bundle": "npm --prefix web run build"
+  },
+  "dependencies": {
+    "playwright": "1.65.1",
+    "three": "0.128.0"
+  }
+}

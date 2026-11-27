@@ -1,47 +1,78 @@
 # Home 3D Walkthrough
 
-An interactive 3D walkthrough of a single-story home, built as a Blender-to-web pipeline:
+**[Live walkthrough](https://home-walkthrough-dg-2026.mellybih.chatgpt.site/)** · **[Start the handoff](docs/HANDOFF.md)**
 
-```
-Blender 5.3 (.blend)  ->  baked PBR textures  ->  glTF 2.0 (.glb)  ->  optimized .glb  ->  three.js viewer (static site)
-```
+Editable Blender sources, textures, reference photos, and a portable three.js website.
+The current checkpoint is **Sites v31, November 26, 2026 (America/Chicago)**.
+It opens in **Bailey v3 at night**. Caillou's Plan and Bailey v1/v2 remain selectable.
 
-The original single-file web version is preserved in `reference/original-walkthrough/index.html`. Open it in a browser to see the starting point. It loads three.js from a CDN, so it needs an internet connection.
+## Start here
 
-**Agents and new contributors: read [`AGENTS.md`](AGENTS.md) first.**
+For Claude or another coding assistant: read [CLAUDE.md](CLAUDE.md),
+[AGENTS.md](AGENTS.md), then [docs/HANDOFF.md](docs/HANDOFF.md).
+The handoff explains each source model, scripts, controls, known limits, and publishing.
 
-## Quick start
+## Run the existing website (no Blender required)
 
-Requirements: Git with Git LFS, Python 3.13 (3.11+ works for core only), Blender 5.3. Node.js 20+ will be needed once the web viewer exists.
+Install Git + Git LFS and Node.js 22.12 or newer. Then:
 
-```powershell
+```sh
 git lfs install
-git clone <repo-url> "A:\_VS-Code Repos\home-3d-walkthrough"
-cd "A:\_VS-Code Repos\home-3d-walkthrough"
-python -m venv .venv
-.venv\Scripts\activate
-pip install -r requirements-dev.txt
-python -m pytest
-python scripts/build/check_env.py
+git clone https://github.com/ArchAerialData/home-3d-walkthrough.git
+cd home-3d-walkthrough
+git lfs pull
+npm ci --prefix web
+npm run web:dev
 ```
 
-`requirements-dev.txt` covers the pure-Python core and tests. `requirements-blender.txt` installs headless Blender (`bpy` 5.3) for machines without a Blender desktop install, such as cloud agents and CI.
+Open the local address printed by Vite. The verified assets are included in
+`web/public/assets/`. To build the static website without regenerating them:
 
-## Layout
+```sh
+npm run web:bundle
+```
 
-| Folder | Contents |
-|---|---|
-| `docs/` | Architecture, binding conventions, source-scene notes, roadmap, decision records |
-| `reference/` | The original HTML walkthrough (read-only) |
-| `core/` | Python package `walkthrough`: units, axis transforms, naming rules |
-| `scripts/blender/` | Scripts that run inside Blender |
-| `scripts/build/` | Export, optimize, and validate scripts that run outside Blender |
-| `source/blender/` | `.blend` source files (Git LFS) |
-| `assets/` | Texture sources, baked maps, HDRIs (Git LFS) |
-| `web/` | three.js viewer (planned) |
-| `build/` | Generated output, not tracked |
-| `tests/` | pytest suite |
+Deploy `web/dist/` to any static host. No database, server, API key, or ChatGPT
+account is needed to run the viewer. The existing Sites publication is a separate
+hosting account/resource; GitHub pushes do not automatically publish it.
 
-## Status
+## Full asset staging and tests
 
-See [`docs/roadmap.md`](docs/roadmap.md).
+Python 3.11+ supports restoration/tests; use Python 3.13 for Blender tooling.
+Run commands from the repository root:
+
+```sh
+npm ci
+npm ci --prefix web
+python -m pip install -r requirements-dev.txt
+npm run handoff:restore
+npm run web:build
+npm run web:test
+python -m pytest -q
+```
+
+`handoff:restore` checks and restores the 53 verified generated inputs required by
+asset staging. It never overwrites a different local build. Read the handoff before
+rebuilding native geometry: earlier pipeline stages can overwrite newer work.
+
+## Included
+
+- Production Blender 5.3 models and original model/texture sources, stored in Git LFS.
+- Original HTML and eight patio reference photos; estimated outdoor dimensions.
+- Four presentations, animated doors, walking/orbit, day/night, detailed patio and neighborhood.
+- Drivable Lexus with opening doors, first-person/chase cameras, touch/keyboard controls.
+- Animated Captain Toad with roaming, door use, summon/banish, sounds, impacts and short carjacking prank.
+- Current verified web assets, build-input snapshot, source attribution and release evidence.
+
+## Important limits
+
+Keep work lightweight: this PC experienced crashes during intensive rendering.
+Avoid automatic full-house rendering/stress suites. Real iPhone/Android performance
+qualification is still outstanding. Outdoor geometry is an estimated mock-up, not a survey.
+
+Third-party models and textures retain their own licenses; see adjacent `SOURCE.md`
+files and `web/public/THIRD-PARTY-NOTICES.txt`. This repository does not grant a new
+blanket license over the house imagery, branded artwork, or third-party characters.
+
+The prior long README is retained as [historical documentation](docs/historical-readme.md).
+Its older release numbers and Caillou-only UI statements are historical, not current.

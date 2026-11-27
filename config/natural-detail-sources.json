@@ -1,0 +1,75 @@
+{
+  "grass": {
+    "color": "assets/textures/source/natural_detail/Grass005/Grass005_2K-PNG_Color.png",
+    "normal": "assets/textures/source/natural_detail/Grass005/Grass005_2K-PNG_NormalGL.png",
+    "roughness": "assets/textures/source/natural_detail/Grass005/Grass005_2K-PNG_Roughness.png",
+    "normal_convention": "OpenGL",
+    "tile_m": 1.8288000000000002,
+    "tile_basis": "original six-foot lawn UVs; metadata value computed with walkthrough.units.FT_TO_M",
+    "provider": "ambientCG",
+    "asset_id": "Grass005",
+    "source_url": "https://ambientcg.com/view?id=Grass005",
+    "license": "CC0-1.0",
+    "license_url": "https://docs.ambientcg.com/license/",
+    "provenance": "assets/textures/source/natural_detail/Grass005/provenance.json",
+    "source_notes": "assets/textures/source/natural_detail/Grass005/SOURCE.md",
+    "native_resolution": [
+      2048,
+      2048
+    ],
+    "sha256": {
+      "color": "c27fd2fb5bc29403545d08167fcb76271087c1fb1ffcbb63b9b3a4c47258f4f9",
+      "normal": "64364bc8b3cec8c35a7f1c835e4158cbc32c2cf5dad59c06efa702012ac4911d",
+      "roughness": "2e05a1d2895ee51a013ed4e5915a1767ff08c6bb342463d723ae4483eb46d462"
+    }
+  },
+  "bark": {
+    "color": "assets/textures/source/natural_detail/bark_willow_02/bark_willow_02_diff_2k.png",
+    "normal": "assets/textures/source/natural_detail/bark_willow_02/bark_willow_02_nor_gl_2k.png",
+    "roughness": "assets/textures/source/natural_detail/bark_willow_02/bark_willow_02_rough_2k.png",
+    "normal_convention": "OpenGL",
+    "tile_m": 2.15,
+    "tile_basis": "publisher physical tile width",
+    "provider": "Poly Haven",
+    "asset_id": "bark_willow_02",
+    "source_url": "https://polyhaven.com/a/bark_willow_02",
+    "license": "CC0-1.0",
+    "license_url": "https://polyhaven.com/license",
+    "provenance": "assets/textures/source/natural_detail/bark_willow_02/provenance.json",
+    "source_notes": "assets/textures/source/natural_detail/bark_willow_02/SOURCE.md",
+    "native_resolution": [
+      2048,
+      2048
+    ],
+    "sha256": {
+      "color": "983f41b05126abc35bafc1fb90a2c42a38f3a83e41f55415eee47995151fb756",
+      "normal": "d8bb42ffd6e161b60d9958bc5eae548ecc7575a1fa68bb8aa600bf5c4b877aa4",
+      "roughness": "136f18746d5e02abda272442c4be7cc7c4226ecc4a1e69ea830dc734880b6641"
+    }
+  },
+  "foliage": {
+    "color": "assets/textures/source/natural_detail/hedge_001/Hedge_001_BaseColor.jpg",
+    "normal": "assets/textures/source/natural_detail/hedge_001/Hedge_001_NormalGL.png",
+    "roughness": "assets/textures/source/natural_detail/hedge_001/Hedge_001_Roughness.jpg",
+    "normal_convention": "OpenGL",
+    "tile_m": 0.8,
+    "tile_basis": "project-selected repeat, not a publisher physical measurement",
+    "provider": "3DTextures.me",
+    "asset_id": "hedge_001",
+    "source_url": "https://3dtextures.me/2022/02/24/hedge-001/",
+    "license": "CC0-1.0",
+    "license_url": "https://3dtextures.me/about/",
+    "provenance": "assets/textures/source/natural_detail/hedge_001/provenance.json",
+    "source_notes": "assets/textures/source/natural_detail/hedge_001/SOURCE.md",
+    "native_resolution": [
+      1024,
+      1024
+    ],
+    "sha256": {
+      "color": "ebe407c24df251c09cdb87a2a0f8f33927d2c8e44a88e69ab5e26705dbc58338",
+      "normal": "74f93e68423c269c3a28b7cecb4250f6ab45c6d68fea3cdd757d61e265a843b5",
+      "roughness": "d9f6694a9f857d6922e7d5b0efe387a1f856b5e5d3b2cc3bb7906aed6f6befff"
+    },
+    "normal_conversion": "Original DirectX JPEG retained; derived NormalGL PNG inverts decoded green only; native1K, no resize."
+  }
+}

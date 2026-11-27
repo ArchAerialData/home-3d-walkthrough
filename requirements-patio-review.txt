@@ -1,0 +1,3 @@
+# Isolated HEIC decoding environment; keep separate from requirements-dev.txt.
+pillow-heif==1.9.0
+Pillow==13.0.0

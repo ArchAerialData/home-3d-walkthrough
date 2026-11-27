@@ -1,0 +1,9 @@
+{
+  "id": "soft-daylight-v2",
+  "renderer": {"exposure": 0.90},
+  "light_overrides": {"sun_intensity": 1.15, "hemisphere_intensity": 0.22, "ambient_intensity": 0.045, "point_intensity_multiplier": 0.85},
+  "environment": {"strength": 0.72},
+  "shadow": {"radius": 3.5},
+  "contact_ao": {"intensity": 0.28},
+  "blender_calibration": {"sun_energy": 1.15, "sun_angle_degrees": 8, "point_watts_per_source_intensity": 78, "point_soft_size_m": 0.25}
+}

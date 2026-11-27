@@ -1,0 +1,323 @@
+{
+  "release": "Sites v31",
+  "files": [
+    {
+      "source": "handoff/pipeline-cache/bailey/bailey_v1.glb",
+      "destination": "build/bailey/bailey_v1.glb",
+      "bytes": 6878532,
+      "sha256": "ec5164fe125b25cb42292e555e23f5088129d902e835b5f209521e42ae820ed4"
+    },
+    {
+      "source": "handoff/pipeline-cache/bailey/bailey_v1.json",
+      "destination": "build/bailey/bailey_v1.json",
+      "bytes": 74415,
+      "sha256": "103bd8ee1ddb579c0ab0728a49c29fdb8de23fa2a3de961a68b653060714b6ba"
+    },
+    {
+      "source": "handoff/pipeline-cache/bailey/bailey_v2.glb",
+      "destination": "build/bailey/bailey_v2.glb",
+      "bytes": 6649024,
+      "sha256": "366e957b37f2622d653f85872da929d931d533abc1bfdfcedb30cf826e456656"
+    },
+    {
+      "source": "handoff/pipeline-cache/bailey/bailey_v2.json",
+      "destination": "build/bailey/bailey_v2.json",
+      "bytes": 74494,
+      "sha256": "63dfbda6b541a92c39a776e104a79453ff365c6f382cb41e7d6d0b0e4a4db1d0"
+    },
+    {
+      "source": "handoff/pipeline-cache/bailey/bailey_v3.glb",
+      "destination": "build/bailey/bailey_v3.glb",
+      "bytes": 7244496,
+      "sha256": "fed451f5339523270aeea426af18781d78b9460d842a66c7c641309246fb9ca6"
+    },
+    {
+      "source": "handoff/pipeline-cache/bailey/bailey_v3.json",
+      "destination": "build/bailey/bailey_v3.json",
+      "bytes": 74258,
+      "sha256": "fb33eeb0541ad4533b8d2e09fab2a5071192e642d4e759bf59e564744382c449"
+    },
+    {
+      "source": "handoff/pipeline-cache/botanical/delivery-report.json",
+      "destination": "build/botanical/delivery-report.json",
+      "bytes": 148135,
+      "sha256": "6f68e776c2eaf0bc46a52903149aad14ac5cce38e6340f4088791c88dc3deeb0"
+    },
+    {
+      "source": "handoff/pipeline-cache/botanical/textures/desktop/032.png",
+      "destination": "build/botanical/textures/desktop/032.png",
+      "bytes": 477947,
+      "sha256": "805034bb5f3ed9350a6b0c4ac8e2c9431bb5624cd8cf39e86ec4e938bfb530b9"
+    },
+    {
+      "source": "handoff/pipeline-cache/botanical/textures/desktop/034.jpg",
+      "destination": "build/botanical/textures/desktop/034.jpg",
+      "bytes": 91278,
+      "sha256": "23bdea9d1814dbae817596c6fcd935bd87a6a978568fb939abf0ef103d07c3ca"
+    },
+    {
+      "source": "handoff/pipeline-cache/botanical/textures/desktop/035.jpg",
+      "destination": "build/botanical/textures/desktop/035.jpg",
+      "bytes": 101518,
+      "sha256": "36df8cb579ac4537f4139eed508b71b8443a13f2be3057a57f4ecafbfd5ae07c"
+    },
+    {
+      "source": "handoff/pipeline-cache/botanical/textures/desktop/039.jpg",
+      "destination": "build/botanical/textures/desktop/039.jpg",
+      "bytes": 45580,
+      "sha256": "d569b8439603d15a790823cc451c274a9d3df12b94f52de621669115b402435f"
+    },
+    {
+      "source": "handoff/pipeline-cache/botanical/textures/desktop/040.jpg",
+      "destination": "build/botanical/textures/desktop/040.jpg",
+      "bytes": 94619,
+      "sha256": "b9dfeb42c3bf414816e409e9bed816c49bf565e836652093c07097c64ac90fcf"
+    },
+    {
+      "source": "handoff/pipeline-cache/botanical/textures/desktop/042.jpg",
+      "destination": "build/botanical/textures/desktop/042.jpg",
+      "bytes": 38422,
+      "sha256": "0c2be9c95af80cc26eb1b4a49381765392ab6ccf1711a7e5c93c08cfeb36f941"
+    },
+    {
+      "source": "handoff/pipeline-cache/botanical/textures/desktop/043.jpg",
+      "destination": "build/botanical/textures/desktop/043.jpg",
+      "bytes": 40731,
+      "sha256": "00c4ca9d893e8fc21ac76ea3068b7f575af07ec75d38d17c3d2797f3665e24c3"
+    },
+    {
+      "source": "handoff/pipeline-cache/botanical/textures/desktop/081.jpg",
+      "destination": "build/botanical/textures/desktop/081.jpg",
+      "bytes": 193351,
+      "sha256": "4f03e1c829882f083998b49296bad0a93affc6ec7eeaea595e3ca3cc6fddb7c0"
+    },
+    {
+      "source": "handoff/pipeline-cache/botanical/textures/mobile/032.png",
+      "destination": "build/botanical/textures/mobile/032.png",
+      "bytes": 170212,
+      "sha256": "3d3c6955e5ba92ea7b7e83c6b029651ae23e3302543048d03374875d1979b1c9"
+    },
+    {
+      "source": "handoff/pipeline-cache/botanical/textures/mobile/034.jpg",
+      "destination": "build/botanical/textures/mobile/034.jpg",
+      "bytes": 12798,
+      "sha256": "5eb695e53a21b0aac149ea79e42cc3868cab30a8a5275725ef88fad54cb6b841"
+    },
+    {
+      "source": "handoff/pipeline-cache/botanical/textures/mobile/035.jpg",
+      "destination": "build/botanical/textures/mobile/035.jpg",
+      "bytes": 34196,
+      "sha256": "a0624088dbddc2e65b55acaa79f34f57b4dcf7433a3a73b863068da053b63a38"
+    },
+    {
+      "source": "handoff/pipeline-cache/botanical/textures/mobile/039.jpg",
+      "destination": "build/botanical/textures/mobile/039.jpg",
+      "bytes": 15106,
+      "sha256": "fcd5899a8d53ef8d18a84e214854cf4bf6314e16fe384ec0f10abe7fa1912330"
+    },
+    {
+      "source": "handoff/pipeline-cache/botanical/textures/mobile/040.jpg",
+      "destination": "build/botanical/textures/mobile/040.jpg",
+      "bytes": 32287,
+      "sha256": "a70059eabd4af4c03147d9ead942791231f47d7a722896a9a8caeaa05fdbbe39"
+    },
+    {
+      "source": "handoff/pipeline-cache/botanical/textures/mobile/042.jpg",
+      "destination": "build/botanical/textures/mobile/042.jpg",
+      "bytes": 12839,
+      "sha256": "98543c7938ff4c9185069b72f73d592b38da4d23d2b0e177d749609d79b7f0bc"
+    },
+    {
+      "source": "handoff/pipeline-cache/botanical/textures/mobile/043.jpg",
+      "destination": "build/botanical/textures/mobile/043.jpg",
+      "bytes": 13933,
+      "sha256": "807cff6ce473922e7030ad502aae87dd2d51e46dab38eb5e66e675b78f120edd"
+    },
+    {
+      "source": "handoff/pipeline-cache/botanical/textures/mobile/081.jpg",
+      "destination": "build/botanical/textures/mobile/081.jpg",
+      "bytes": 45399,
+      "sha256": "55023ddb09dee34a8350674d330f421dd17ef8870052764fc5451f43eb040b26"
+    },
+    {
+      "source": "handoff/pipeline-cache/caillou/bottles-saved-report.json",
+      "destination": "build/caillou/bottles-saved-report.json",
+      "bytes": 12475,
+      "sha256": "bba1aab54c92822b750c8a3fc3939095383ac619e76daefcbf59eea8bac80cee"
+    },
+    {
+      "source": "handoff/pipeline-cache/caillou/bottles.json",
+      "destination": "build/caillou/bottles.json",
+      "bytes": 13803,
+      "sha256": "527a3def6815d11058bc63013e5b5bab5fff9cd8d27593b9b1d05dae4ce9ec1c"
+    },
+    {
+      "source": "handoff/pipeline-cache/caillou/caillou-bottles.glb",
+      "destination": "build/caillou/caillou-bottles.glb",
+      "bytes": 350668,
+      "sha256": "b67cb9c79ef7b1717176f70c91258a3d22ced30a46b31e6bae8208fcc7f1f39a"
+    },
+    {
+      "source": "handoff/pipeline-cache/caillou/caillou-exterior-doors.glb",
+      "destination": "build/caillou/caillou-exterior-doors.glb",
+      "bytes": 235448,
+      "sha256": "34203dd14c084579fc9e52d48c2ab0aeaaccc99e36291ff1583c5510a1878888"
+    },
+    {
+      "source": "handoff/pipeline-cache/caillou/caillou-tv.glb",
+      "destination": "build/caillou/caillou-tv.glb",
+      "bytes": 253700,
+      "sha256": "f198c55e11ee31150d59b4bf06e5401a8e9a5fe6cb26e22e3994913472510890"
+    },
+    {
+      "source": "handoff/pipeline-cache/caillou/exterior-doors-saved-report.json",
+      "destination": "build/caillou/exterior-doors-saved-report.json",
+      "bytes": 848,
+      "sha256": "9aa3d41b55f7c5a2b07b171f23e9ff6c387c961f94fd54367327e826618e104c"
+    },
+    {
+      "source": "handoff/pipeline-cache/caillou/exterior-doors.json",
+      "destination": "build/caillou/exterior-doors.json",
+      "bytes": 14563,
+      "sha256": "744b7c120852bb735a4415b814868ca034891647f568c179262d1fe8975e0d1b"
+    },
+    {
+      "source": "handoff/pipeline-cache/caillou/overlay.json",
+      "destination": "build/caillou/overlay.json",
+      "bytes": 7836,
+      "sha256": "2f51ed2adb162d5146413557fa1a6ad1d3ee3a104ca39562586f32205fcaa505"
+    },
+    {
+      "source": "handoff/pipeline-cache/caillou/placement-saved-report.json",
+      "destination": "build/caillou/placement-saved-report.json",
+      "bytes": 7733,
+      "sha256": "8d73e0b12e53546fbc768d7f7193df3c3a3b16a2c298d57b7d403c713498e366"
+    },
+    {
+      "source": "handoff/pipeline-cache/caillou/placement.json",
+      "destination": "build/caillou/placement.json",
+      "bytes": 42693,
+      "sha256": "e8da30db87eb322dc55e3055189882a463f9ada1417d174982bf01d8f5cc7344"
+    },
+    {
+      "source": "handoff/pipeline-cache/caillou/saved-report.json",
+      "destination": "build/caillou/saved-report.json",
+      "bytes": 5812,
+      "sha256": "e68544277b51462bc6f56b1d219628268e65215b111fe6682afe7d2902a38e63"
+    },
+    {
+      "source": "handoff/pipeline-cache/captain-toad/captain-toad.glb",
+      "destination": "build/captain-toad/captain-toad.glb",
+      "bytes": 465564,
+      "sha256": "f4a2720ca34f8683c3b8d56094c12c8fc280967e74153968d7eae0ecfb272c9b"
+    },
+    {
+      "source": "handoff/pipeline-cache/captain-toad/verification.json",
+      "destination": "build/captain-toad/verification.json",
+      "bytes": 377,
+      "sha256": "b634f4664167ec06bd80525495554196f29171ef670c1c897ba0e12f466216bd"
+    },
+    {
+      "source": "handoff/pipeline-cache/context/neighborhood-context.glb",
+      "destination": "build/context/neighborhood-context.glb",
+      "bytes": 978004,
+      "sha256": "533963c601399bfde823985f76e8971ad96cde91a66bbef4dcc3198648fb573d"
+    },
+    {
+      "source": "handoff/pipeline-cache/context/verification.json",
+      "destination": "build/context/verification.json",
+      "bytes": 5935,
+      "sha256": "564e88b1c650bef558b42bc25d39f3f3d9543726f84622014f2f3f543073f919"
+    },
+    {
+      "source": "handoff/pipeline-cache/extract/manifest.json",
+      "destination": "build/extract/manifest.json",
+      "bytes": 33565981,
+      "sha256": "d673bf2cb6d820fc6a9dbb76b76ac127a403886423df7e37e1c50751e445e1cc"
+    },
+    {
+      "source": "handoff/pipeline-cache/imported-lexus/compression-verification.json",
+      "destination": "build/imported-lexus/compression-verification.json",
+      "bytes": 301,
+      "sha256": "55e4f1e9b71eb191dbf2e3902005aed0d490e95d0d1c3cfc9d365e47bd976e4f"
+    },
+    {
+      "source": "handoff/pipeline-cache/imported-lexus/delivery.json",
+      "destination": "build/imported-lexus/delivery.json",
+      "bytes": 5015,
+      "sha256": "a8ebee830ac6495021080ddc8e1d617d7db17ec700c2e2f64699a9f18d7d3659"
+    },
+    {
+      "source": "handoff/pipeline-cache/imported-lexus/placed-meshopt.glb",
+      "destination": "build/imported-lexus/placed-meshopt.glb",
+      "bytes": 12624324,
+      "sha256": "a3e0e58e6eaee135fbcbf879cb8b33b5095dfb59b2c8dda0fbfb487efd321a26"
+    },
+    {
+      "source": "handoff/pipeline-cache/patio/delivery.json",
+      "destination": "build/patio/delivery.json",
+      "bytes": 69064,
+      "sha256": "69bccdf14314db649fc44438afa23e55cf8646575a64ff9f6aab109d7d1103aa"
+    },
+    {
+      "source": "handoff/pipeline-cache/patio/environment-authoring.json",
+      "destination": "build/patio/environment-authoring.json",
+      "bytes": 1123,
+      "sha256": "98c3ba7cbed31d984a5a6a222693d4906b7375f1143505bedbd92dfeed0b8c29"
+    },
+    {
+      "source": "handoff/pipeline-cache/patio/patio-delivery.glb",
+      "destination": "build/patio/patio-delivery.glb",
+      "bytes": 4177968,
+      "sha256": "7ae91a08cd3a3ae495c19efe5ed342034da71d6e1968045649ebec4a9b234ad8"
+    },
+    {
+      "source": "handoff/pipeline-cache/patio/report.json",
+      "destination": "build/patio/report.json",
+      "bytes": 20667,
+      "sha256": "9efd9b4eb3f42a350b789db02796dfd377edddd9c724b14561f28c982ef5abbf"
+    },
+    {
+      "source": "handoff/pipeline-cache/refinement/refinement-report.json",
+      "destination": "build/refinement/refinement-report.json",
+      "bytes": 4189364,
+      "sha256": "78051f475a4753010deb42378d263ecc17de1050e632af4463b76cb5ea62b90d"
+    },
+    {
+      "source": "handoff/pipeline-cache/verify/botanical-desktop-optimization.json",
+      "destination": "build/verify/botanical-desktop-optimization.json",
+      "bytes": 1246,
+      "sha256": "cff67ba0a0ca42103c79d3408cd225a00d5d3dc1fcd7b7344c2dea6974517e82"
+    },
+    {
+      "source": "handoff/pipeline-cache/verify/botanical-desktop-optimized.glb",
+      "destination": "build/verify/botanical-desktop-optimized.glb",
+      "bytes": 41645812,
+      "sha256": "dce31aba168f347b2baec6609f8db11f922d4a217d8d16da27c479567e4b09ae"
+    },
+    {
+      "source": "handoff/pipeline-cache/verify/botanical-mobile-optimization.json",
+      "destination": "build/verify/botanical-mobile-optimization.json",
+      "bytes": 1244,
+      "sha256": "3718902f77f45a657d21fa87c9e9243ad5df3f3d86e0fa33ab424d39036e1966"
+    },
+    {
+      "source": "handoff/pipeline-cache/verify/botanical-mobile-optimized.glb",
+      "destination": "build/verify/botanical-mobile-optimized.glb",
+      "bytes": 14247628,
+      "sha256": "6358e2182d798f3d8f82dffbe7d15f84c0ec0f4a84a82b1261eb3edcf2daefc7"
+    },
+    {
+      "source": "handoff/pipeline-cache/verify/botanical-saved-report.json",
+      "destination": "build/verify/botanical-saved-report.json",
+      "bytes": 87456,
+      "sha256": "019a95f3f10c576e7713d4c4e1195be4a6d39cb683085c107d6edbcfddd2ba05"
+    },
+    {
+      "source": "handoff/pipeline-cache/verify/daylight-environment.hdr",
+      "destination": "build/verify/daylight-environment.hdr",
+      "bytes": 222185,
+      "sha256": "1791fc8951288e79d184469340b08300361de99e9843f0bbc12a844de3bd1030"
+    }
+  ]
+}

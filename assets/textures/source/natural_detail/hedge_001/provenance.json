@@ -1,0 +1,92 @@
+{
+  "provider": "3DTextures.me",
+  "creator": "Katsukagi",
+  "source_url": "https://3dtextures.me/2022/02/24/hedge-001/",
+  "license_url": "https://3dtextures.me/about/",
+  "source_resolution": [
+    1024,
+    1024
+  ],
+  "physical_scale_m": null,
+  "physical_scale_note": "Publisher supplies no physical scale. Root must select an explicit project mapping; this source is never claimed as native 2K.",
+  "asset_id": "hedge_001",
+  "license": "CC0-1.0",
+  "retrieved_utc_date": "2026-11-24",
+  "files": [
+    {
+      "filename": "Hedge_001_BaseColor.jpg",
+      "channel": "color_srgb",
+      "download_url": "https://drive.usercontent.google.com/download?id=1yXiDuLM9o0GDMZBRwrQKyrmR5VbZ9qRj&export=download",
+      "sha256": "ebe407c24df251c09cdb87a2a0f8f33927d2c8e44a88e69ab5e26705dbc58338",
+      "bytes": 371286,
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "modified": false
+    },
+    {
+      "filename": "Hedge_001_Normal.jpg",
+      "channel": "normal_directx_noncolor",
+      "download_url": "https://drive.usercontent.google.com/download?id=1LAsdOCRB8mynrfcA0sohDNaE34bwLbI7&export=download",
+      "sha256": "1b4892ae54d168a1345ff29c20cb578f1a72521e457288bbb285f2bdae226916",
+      "bytes": 320802,
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "modified": false
+    },
+    {
+      "filename": "Hedge_001_Roughness.jpg",
+      "channel": "roughness_noncolor",
+      "download_url": "https://drive.usercontent.google.com/download?id=1sw3T6g9m733NtGPxC9OGRHET2WU-Oxu4&export=download",
+      "sha256": "d9f6694a9f857d6922e7d5b0efe387a1f856b5e5d3b2cc3bb7906aed6f6befff",
+      "bytes": 331643,
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "modified": false
+    },
+    {
+      "filename": "Hedge_001_Height.png",
+      "channel": "height_noncolor_orientation_reference_only",
+      "download_url": "https://drive.usercontent.google.com/download?id=1JX9XOCFtdWI4SsSQaGqOQhADFyLIq8QN&export=download",
+      "sha256": "595362c8601fd2db4d3de1e6f9a9a22b69876327746da0477befe95d7fc34389",
+      "bytes": 822324,
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "modified": false
+    },
+    {
+      "filename": "Hedge_001_NormalGL.png",
+      "channel": "normal_opengl_noncolor",
+      "derived_from": "Hedge_001_Normal.jpg",
+      "operation": "Decode source JPEG RGB8; invert green G=255-G; preserve red and blue; encode lossless PNG. No spatial resize or channel recoloring.",
+      "sha256": "74f93e68423c269c3a28b7cecb4250f6ab45c6d68fea3cdd757d61e265a843b5",
+      "bytes": 1891581,
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "modified": true
+    }
+  ],
+  "visual_review": "Inspected source color; no added geometry, alpha cutouts or displacement is authorized by sourcing.",
+  "normal_orientation_evidence": {
+    "method": "Central differences of supplied height in top-down image pixels; OpenGL expected R correlates with -dH/dx and G with +dH/dy.",
+    "source_r_vs_negative_dx": 0.8394573375467205,
+    "source_g_vs_positive_dy": -0.8666376886623415,
+    "source_convention_inferred": "DirectX (-Y)",
+    "derived_convention": "OpenGL (+Y)",
+    "publisher_convention_statement": null
+  }
+}

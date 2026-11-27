@@ -1,0 +1,81 @@
+{
+  "source_sha256": "7451e6d35572b829f91ebf393d932a0f415277c2dd8404bf575507ebf1460b48",
+  "rig_sha256": "5002cdd8ec9f1d6aa29272b0ab4e4155a0adcd010cbd0072af6056a795353858",
+  "wheels": [
+    {
+      "front": true,
+      "left": false,
+      "center": [
+        -14.320513725280762,
+        0.36526286602020264,
+        -1.1071059703826904
+      ],
+      "ids": [
+        "caillou.rx2012.mesh.093",
+        "caillou.rx2012.mesh.094",
+        "caillou.rx2012.mesh.095",
+        "caillou.rx2012.mesh.096"
+      ]
+    },
+    {
+      "front": false,
+      "left": false,
+      "center": [
+        -11.522721290588379,
+        0.36526286602020264,
+        -1.1071062088012695
+      ],
+      "ids": [
+        "caillou.rx2012.mesh.097",
+        "caillou.rx2012.mesh.098",
+        "caillou.rx2012.mesh.099",
+        "caillou.rx2012.mesh.100"
+      ]
+    },
+    {
+      "front": true,
+      "left": true,
+      "center": [
+        -14.320545196533203,
+        0.3652629256248474,
+        0.5098789930343628
+      ],
+      "ids": [
+        "caillou.rx2012.mesh.101",
+        "caillou.rx2012.mesh.102"
+      ]
+    },
+    {
+      "front": false,
+      "left": true,
+      "center": [
+        -11.522539138793945,
+        0.3652629256248474,
+        0.5098789930343628
+      ],
+      "ids": [
+        "caillou.rx2012.mesh.103",
+        "caillou.rx2012.mesh.104"
+      ]
+    }
+  ],
+  "driverEye": [
+    -13.02,
+    1.38,
+    0.1
+  ],
+  "signalBindings": [
+    {
+      "id": "caillou.rx2012.mesh.018",
+      "role": "brake"
+    },
+    {
+      "id": "caillou.rx2012.mesh.022",
+      "role": "brake"
+    },
+    {
+      "id": "caillou.rx2012.mesh.021",
+      "role": "reverse"
+    }
+  ]
+}

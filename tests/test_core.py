@@ -58,6 +58,11 @@ def test_gltf_frame_is_east_up_south():
     "room.primary_bedroom", "door.hall.1.pivot", "door.hall.1.leaf", "door.hall.1.open",
     "wall.ext.3", "window.living.2", "furn.living.sofa", "fix.kitchen.faucet", "cab.kitchen.upper.3",
     "col.wall.ext.3", "cam.kitchen", "spawn.default", "mat.floor.oak",
+    "floor.living.1", "ceiling.bedroom_3.2", "roof.1", "trim.entry.1",
+    "site.tree", "site.driveway.1", "site.carport.post.2",
+    "source.mesh.node_00001", "source.group.node_00002", "source.sprite.node_00003",
+    "source.light.node_00004", "source.object.node_00005", "source.camera.node_00006",
+    "source.scene.node_00000", "mat.source.material_00001",
 ])
 def test_valid_names(name):
     assert naming.validate_name(name) == []
@@ -66,6 +71,9 @@ def test_valid_names(name):
 @pytest.mark.parametrize("name", [
     "Room.Living", "room.attic", "door.hall.pivot", "furn.living", "sofa", "wall.side.1",
     "door.hall.1.pivot ", "mat", "furn.living.Sofa",
+    "room.living\n", "mat.floor.oak\n", "source.mesh.node_00001\n",
+    "floor.attic.1", "ceiling.attic.2", "trim.attic.1", "floor.living", "roof.main",
+    "site.attic.table", "source.mesh", "source.unknown.node_00001", "source.mesh.Node_00001",
 ])
 def test_invalid_names(name):
     assert naming.validate_name(name) != []
@@ -76,6 +84,11 @@ def test_door_names():
         "pivot": "door.hall.2.pivot", "leaf": "door.hall.2.leaf", "clip": "door.hall.2.open"}
     with pytest.raises(ValueError):
         naming.door_names("attic", 1)
+
+
+def test_unscoped_site_names_are_not_confused_with_room_scoped_items():
+    assert naming.classify("site.tree.1") == "site"
+    assert naming.classify("site.carport.post.2") == "item"
 
 
 def test_rooms_match_reference_html():

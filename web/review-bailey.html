@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Bailey single-frame review</title>
+<style>body{margin:16px;background:#ddd;color:#222;font:16px system-ui}button,select{font:inherit;margin:5px;padding:8px}canvas{display:block;width:720px;height:480px}pre{white-space:pre-wrap;max-width:900px}</style></head><body>
+<div>Single-frame review · 720 × 480 · no animation loop</div>
+<select id="variant"><option value="bailey_v1">Bailey v1</option><option value="bailey_v2">Bailey v2</option><option value="bailey_v3">Bailey v3</option><option value="caillou">Caillou</option></select>
+<button data-view="tv">TV</button><button data-view="entry">Entry doors</button><button data-view="dining">Dining / patio</button><button data-view="bedroom">Bedroom</button><button data-view="bathroom">Bathroom</button>
+<button data-view="seating">Seating group</button><button data-view="entrypath">Entry approach</button><button data-view="yard">Backyard lights</button><button data-view="street">Street lamps</button><button id="night">Night</button><button id="day">Day</button><canvas></canvas><pre id="status">Loading</pre><pre id="doors"></pre>
+<script type="module">
+import * as T from 'three';import {loadScene} from './src/scene.js';
+import {navigationConfig,findSafePoint,findRoute} from './src/navigation.js';
+const status=document.querySelector('#status'),select=document.querySelector('#variant');select.value=new URLSearchParams(location.search).get('style')||'bailey_v1';
+const scene=new T.Scene(),camera=new T.PerspectiveCamera(65,1.5,.025,150);
+const renderer=new T.WebGLRenderer({canvas:document.querySelector('canvas'),antialias:true,powerPreference:'low-power'});renderer.setPixelRatio(1);renderer.setSize(720,480,false);
+let house,current='tv';const views={seating:[[4.9,1.65,-3.35],[1.6,1.05,-2.3]],entrypath:[[1.3,1.65,-5.6],[2.7,1.1,-2.2]],tv:[[5.27304,1.6,-1.9],[5.27304,1.4,-4.36]],entry:[[3.1,1.65,-2.8],[.4,1.3,-4.8]],dining:[[6.1,1.6,-2.55],[9.8,1.3,-2.45]],bedroom:[[7.8,1.6,-8.1],[9.25,1.1,-10]],bathroom:[[4.8,1.6,-8.7],[4.1,1.2,-10]]};
+function draw(){const [eye,target]=views[current];camera.position.fromArray(eye);camera.lookAt(...target);house.render(camera);const s=house.snapshot();const nav=navigationConfig(house.metadata);nav.colliders=[...nav.colliders.filter(c=>s.activeColliders.includes(c.source_index)),...s.activeAdditionalColliders];const routes=nav.rooms.map(r=>{const goal=findSafePoint({x:r.view.eye[0],z:r.view.eye[2]},nav,s.style,s.doorObstacles,r.footprints);return {room:r.id,pass:!!goal&&!!findRoute({x:18.8,z:3},goal,nav,s.style,s.doorObstacles)};});status.textContent=JSON.stringify({variant:s.variant,view:current,visibleOverlays:s.variantReplacement.overlays.filter(o=>o.visible).map(o=>o.id),buffer:[720,480],visibility:s.visibility.pass,routesWithActualDoorLeaves:routes},null,2);}
+try{house=await loadScene({renderer,scene});await house.setStyle(select.value);house.setMode('walk');draw();document.querySelector('#doors').textContent=JSON.stringify(house.getDoorObstacles());}catch(e){status.textContent=String(e.stack);throw e;}
+select.onchange=async()=>{select.disabled=true;try{await house.setStyle(select.value);draw();}catch(e){status.textContent=String(e.stack);}finally{select.disabled=false;}};
+views.yard=[[17,1.7,-1],[14.6,2.1,-9]];views.street=[[-16,1.7,-2],[-20,3,-7]];
+document.querySelectorAll('button[data-view]').forEach(b=>b.onclick=()=>{current=b.dataset.view;draw();});
+for(const time of ['day','night'])document.querySelector('#'+time).onclick=()=>{house.setTimeOfDay(time);draw();};
+window.addEventListener('pagehide',()=>{house?.dispose();renderer.dispose();renderer.forceContextLoss();},{once:true});
+</script></body></html>

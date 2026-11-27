@@ -1,0 +1,7 @@
+# 0023: Correct imported car materials and rear drainage context
+
+The user identified blacked-out vehicle windows/interior and corrected the inferred rear building to a drainage/bayou area. Complete and publish these corrections before resuming Bailey concepts.
+
+The imported car used metallic=1 throughout, including dielectric cabin surfaces and transmission glass. The separate delivery Blender source now uses dielectric materials, lightly tinted alpha glass (0.12, rear privacy glazing 0.18), and no glass shadow casting. Three dark cabin image sets receive a modest albedo lift while retaining their patterns. No extra light or transmission render pass is added. Original rig, geometry, UVs and four animations remain unchanged. Decoder geometry/animation validation and targeted loaded-material tests pass. Cabin PNG means are independently checked after export.
+
+Remove the inferred rear outbuilding, not the real patio shed. Replace it with a recessed grass channel, dry bed, concrete inlet cheeks/apron and parallel grate. The context includes a ground-plane supplement with a rectangular drainage opening; only source.mesh.000097 is hidden for this purpose. It explicitly reuses mat.source.000024 in the viewer, retaining the existing grass maps and UV scale without another texture allocation. Ground dimensions and elevation elsewhere remain unchanged. Native/reopened export and runtime overlay checks pass; estimated drainage dimensions are not a survey. Keep low-load constraints and original source house immutable.

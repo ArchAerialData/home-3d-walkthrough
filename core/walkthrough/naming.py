@@ -46,20 +46,34 @@ PATTERNS: Dict[str, "re.Pattern[str]"] = {
     "door_clip": re.compile(rf"^door\.{_ROOM}\.{_N}\.open$"),
     "wall": re.compile(rf"^wall\.(ext|int)\.{_N}$"),
     "window": re.compile(rf"^window\.{_ROOM}\.{_N}$"),
+    "floor": re.compile(rf"^floor\.{_ROOM}\.{_N}$"),
+    "ceiling": re.compile(rf"^ceiling\.{_ROOM}\.{_N}$"),
+    "roof": re.compile(rf"^roof\.{_N}$"),
+    "trim": re.compile(rf"^trim\.{_ROOM}\.{_N}$"),
+    # Match unscoped site names before the room-scoped item rule: site.tree.1
+    # must not be interpreted as an item in a room named "tree".
+    "site": re.compile(rf"^site\.{_SEG}(\.[0-9]+)?$"),
     "item": re.compile(rf"^(?P<cat>{'|'.join(CATEGORIES)})\.{_ROOM}\.{_SEG}(\.[0-9]+)?$"),
     "collision": re.compile(rf"^col(\.{_SEG})+$"),
     "camera": re.compile(rf"^cam\.{_ROOM}$"),
     "spawn": re.compile(rf"^spawn\.{_SEG}$"),
+    "group": re.compile(rf"^group(\.{_SEG})+$"),
+    "surface": re.compile(rf"^surface\.{_SEG}\.{_N}$"),
+    "label": re.compile(rf"^label\.{_ROOM}$"),
     "material": re.compile(rf"^mat(\.{_SEG})+$"),
+    "source": re.compile(rf"^source\.(mesh|group|sprite|light|object|camera|scene)\.{_SEG}$"),
 }
 
-ROOM_SCOPED = {"room", "door_pivot", "door_leaf", "door_clip", "window", "item", "camera"}
+ROOM_SCOPED = {
+    "room", "door_pivot", "door_leaf", "door_clip", "window", "item", "camera",
+    "floor", "ceiling", "trim", "label",
+}
 
 
 def classify(name: str) -> str | None:
     """Return the kind of a conforming name, or None."""
     for kind, pat in PATTERNS.items():
-        if pat.match(name):
+        if pat.fullmatch(name):
             return kind
     return None
 
@@ -71,7 +85,7 @@ def validate_name(name: str) -> List[str]:
         return [f"{name!r}: does not match any naming pattern"]
     errors: List[str] = []
     if kind in ROOM_SCOPED:
-        room = PATTERNS[kind].match(name).group("room")
+        room = PATTERNS[kind].fullmatch(name).group("room")
         if room not in ROOMS:
             errors.append(f"{name!r}: unknown room_id {room!r} (add it to walkthrough.naming.ROOMS first)")
     return errors

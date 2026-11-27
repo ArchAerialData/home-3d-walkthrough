@@ -1,0 +1,59 @@
+{
+  "provider": "ambientCG",
+  "creator": "ambientCG / Lennart Demes",
+  "source_url": "https://ambientcg.com/view?id=Grass005",
+  "license_url": "https://docs.ambientcg.com/license/",
+  "source_resolution": [
+    2048,
+    2048
+  ],
+  "physical_scale_m": null,
+  "physical_scale_note": "Publisher dimensions are unset (0). Preserve the house source lawn mapping: one tile per six HTML feet; do not claim a measured texture scale.",
+  "archive_url": "https://ambientcg.com/get?file=Grass005_2K-PNG.zip",
+  "archive_sha256": "22ebad413aad388fd09e109cd2ecb4f8193b2af12908b8c3ba90f87438ec83e4",
+  "asset_id": "Grass005",
+  "license": "CC0-1.0",
+  "retrieved_utc_date": "2026-11-24",
+  "files": [
+    {
+      "filename": "Grass005_2K-PNG_Color.png",
+      "channel": "color_srgb",
+      "download_url": "https://ambientcg.com/get?file=Grass005_2K-PNG.zip",
+      "sha256": "c27fd2fb5bc29403545d08167fcb76271087c1fb1ffcbb63b9b3a4c47258f4f9",
+      "bytes": 8619086,
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "modified": false
+    },
+    {
+      "filename": "Grass005_2K-PNG_NormalGL.png",
+      "channel": "normal_opengl_noncolor",
+      "download_url": "https://ambientcg.com/get?file=Grass005_2K-PNG.zip",
+      "sha256": "64364bc8b3cec8c35a7f1c835e4158cbc32c2cf5dad59c06efa702012ac4911d",
+      "bytes": 24178362,
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "modified": false
+    },
+    {
+      "filename": "Grass005_2K-PNG_Roughness.png",
+      "channel": "roughness_noncolor",
+      "download_url": "https://ambientcg.com/get?file=Grass005_2K-PNG.zip",
+      "sha256": "2e05a1d2895ee51a013ed4e5915a1767ff08c6bb342463d723ae4483eb46d462",
+      "bytes": 3325584,
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "L",
+      "modified": false
+    }
+  ],
+  "visual_review": "Inspected source color; no added geometry, alpha cutouts or displacement is authorized by sourcing."
+}

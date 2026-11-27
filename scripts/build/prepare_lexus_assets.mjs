@@ -1,0 +1,33 @@
+import assert from 'node:assert/strict';
+import {readFile,writeFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+const sha=b=>createHash('sha256').update(b).digest('hex');
+const report=JSON.parse(await readFile('build/imported-lexus/delivery.json'));
+assert.ok(report.passed);assert.equal(sha(await readFile('source/blender/caillou-lexus-2012.blend')),report.source_sha256);
+const input=await readFile('build/imported-lexus/placed-meshopt.glb');assert.equal(sha(input),report.asset_sha256);
+const buffer=input,g=JSON.parse(buffer.subarray(20,20+buffer.readUInt32LE(12)).toString('utf8'));
+assert.deepEqual(g.animations.map(a=>a.name).sort(),report.doors.map(d=>d.clip).sort());
+assert.equal(g.meshes.length,report.meshes);assert.ok(buffer.length<13000000);
+assert.equal(report.detail.driver_side,'left');assert.equal(report.detail.revision,3);
+const compression=JSON.parse(await readFile('build/imported-lexus/compression-verification.json'));assert.ok(compression.passed);assert.equal(compression.compressed_sha256,sha(buffer));
+const meta=JSON.parse(await readFile('web/public/assets/scene-meta.json')),variant=meta.presentations.variants.find(v=>v.id==='caillou');
+variant.overlays=variant.overlays.filter(o=>o.asset!=='caillou_lexus');
+variant.overlays.push({asset:'caillou_lexus',replacesSourceIds:[],addedOverlayIds:report.overlay_ids,animatedDoors:report.doors});
+const [lo,hi]=report.bounds_blender,k=meta.units.meters_per_foot;
+variant.additionalColliders=variant.additionalColliders.filter(c=>c.id!=='caillou.lexus');
+variant.additionalColliders.push({id:'caillou.lexus',bounds:[lo[1]/k,hi[1]/k,lo[0]/k,hi[0]/k],style_mask:1});
+meta.assets.overlays.caillou_lexus={url:'caillou-lexus.glb',bytes:buffer.length,sha256:sha(buffer)};
+meta.lexusVerification={...report,deliveryBytes:buffer.length,originalHouseUnchanged:true};
+const driving=JSON.parse(await readFile('config/lexus-driving-rig.json'));
+assert.equal(driving.source_sha256,report.source_sha256);
+assert.equal(driving.rig_sha256,sha(await readFile('source/blender/lexus-driving-rig.blend')));
+meta.vehicleRig=driving;
+variant.overlays=variant.overlays.filter(o=>o.asset!=='caillou_lexus_signals');
+delete meta.assets.overlays.caillou_lexus_signals;
+await writeFile('web/public/assets/caillou-lexus.glb',buffer);await writeFile('web/public/assets/scene-meta.json',JSON.stringify(meta)+'\n');
+console.log(JSON.stringify({passed:true,bytes:buffer.length,triangles:report.triangles,doors:report.doors.length}));
+
+
+const notices="web/public/THIRD-PARTY-NOTICES.txt";
+const existingNotices=await readFile(notices,"utf8");
+if(!existingNotices.includes("2012 Lexus RX 350 by DogeAvalon2006"))await writeFile(notices,existingNotices+"\n2012 Lexus RX 350 by DogeAvalon2006 (https://sketchfab.com/amirbuilds2000). Source: https://sketchfab.com/3d-models/2012-lexus-rx-350-e4274b9fa36d4589b8221fe499121f4e . Sketchfab Free Standard license: https://sketchfab.com/licenses . Original listing credits an unspecified GTA3 model author. Adapted with opening doors, stray wheel hidden and driveway placement.\nMeshoptimizer decoder: Copyright (c) 2016-2026 Arseny Kapoulkine, MIT license; distributed with Three.js. https://github.com/zeux/meshoptimizer\n");

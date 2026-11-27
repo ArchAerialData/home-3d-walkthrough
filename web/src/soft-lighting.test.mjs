@@ -1,0 +1,27 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import * as T from 'three';
+import {createDaylight} from './render-lighting.js';
+test('Published soft lighting uses existing lights and shadow budget, including expanded yard',async()=>{
+ const meta=JSON.parse(await readFile(new URL('../public/assets/scene-meta.json',import.meta.url)));
+ const renderer={shadowMap:{}},scene=new T.Scene(),env=new T.Texture();
+ const entry={object:new T.Mesh(new T.BoxGeometry(1,1,1),new T.MeshStandardMaterial()),meta:{bounds:{min:[0,0,0],max:[12,3,12]}}};entry.object.name='wall.test';
+ const light=createDaylight(renderer,scene,meta,env,[entry]);
+ assert.equal(light.lights.length,13);assert.equal(light.lights.filter(l=>l.object.castShadow).length,1);
+ assert.equal(light.sun.shadow.mapSize.x,2048);assert.equal(light.sun.shadow.radius,3.5);
+ assert.equal(renderer.toneMappingExposure,.9);assert.equal(scene.environmentIntensity,.72);
+ assert.ok(Math.abs(light.sun.intensity-1.15*Math.PI)<1e-9);
+ assert.ok(light.sun.shadow.camera.right>light.sun.shadow.camera.left);
+ assert.ok(light.lights.some(l=>l.object.isHemisphereLight&&Math.abs(l.object.intensity-.22*Math.PI)<1e-9));
+ assert.equal(meta.lighting.recipe.contact_ao.intensity,.28);
+ const original=light.lights.map(l=>l.object.intensity);
+ light.setTimeOfDay('night');
+ assert.equal(light.snapshot().timeOfDay,'night');assert.equal(light.snapshot().nightLightCount,14);
+ assert.equal(light.snapshot().nightShadowCount,0);assert.equal(scene.environmentIntensity,.19);
+ assert.ok(light.sun.intensity<.2);
+ light.setVisibility(0,'walk');assert.equal(light.snapshot().timeOfDay,'night');
+ light.setTimeOfDay('day');assert.deepEqual(light.lights.map(l=>l.object.intensity),original);
+ assert.equal(scene.environmentIntensity,.72);assert.throws(()=>light.setTimeOfDay('noon'));
+ light.dispose();env.dispose();entry.object.geometry.dispose();entry.object.material.dispose();
+});

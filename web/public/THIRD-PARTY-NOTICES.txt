@@ -1,0 +1,52 @@
+The MIT License
+
+Copyright © 2010-2026 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+Natural surface textures (CC0 1.0 Universal)
+Grass005 — ambientCG / Lennart Demes — https://ambientcg.com/view?id=Grass005
+Bark Willow 02 — Poly Haven — https://polyhaven.com/a/bark_willow_02
+Hedge001 — 3DTextures.me / Katsukagi — https://3dtextures.me/2022/02/24/hedge-001/
+Licenses: https://creativecommons.org/publicdomain/zero/1.0/
+Source files, original download checksums and derivative recipes are recorded in
+the authoring repository assets/textures/source/natural_detail/*/SOURCE.md.
+These are surface texture derivatives; the original scene geometry is retained.
+
+GTA VI television artwork
+Jason and Lucia 01 (With Logos), official Rockstar Games promotional artwork.
+Copyright Rockstar Games. All rights reserved. Not CC0 or public domain.
+GTA VI and related trademarks belong to their respective rights holders.
+This walkthrough is not affiliated with or endorsed by Rockstar Games.
+Source: https://www.rockstargames.com/VI/media/artwork-wallpapers
+Full source attribution and derivative recipe are recorded in
+assets/textures/source/caillou-tv/SOURCE.md in the authoring repository.
+
+Smirnoff Ice prop artwork
+Official Smirnoff Ice Original label artwork, copyright Diageo / The Smirnoff Co.
+Smirnoff and Smirnoff Ice marks belong to their respective rights holders.
+Project-authored bottle geometry. This walkthrough is not affiliated with or
+endorsed by Smirnoff or Diageo. Not CC0 or public domain.
+Source: https://www.smirnoff.com/en-us/products/ready-to-drink/ice-original
+Full source attribution is recorded in
+assets/textures/source/caillou-bottles/SOURCE.md in the authoring repository.
+
+2012 Lexus RX 350 by DogeAvalon2006 (https://sketchfab.com/amirbuilds2000). Source: https://sketchfab.com/3d-models/2012-lexus-rx-350-e4274b9fa36d4589b8221fe499121f4e . Sketchfab Free Standard license: https://sketchfab.com/licenses . Original listing credits an unspecified GTA3 model author. Adapted with opening doors, stray wheel hidden and driveway placement.
+Meshoptimizer decoder: Copyright (c) 2016-2026 Arseny Kapoulkine, MIT license; distributed with Three.js. https://github.com/zeux/meshoptimizer
+
+Mario Kart Tour - Captain Toad (https://skfb.ly/pqost) by Dola is licensed under Creative Commons Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/). Adapted scale, materials, skeletal animations and interactive roaming. Original game character: Nintendo; no endorsement implied.

@@ -1,0 +1,60 @@
+{
+  "provider": "Poly Haven",
+  "creator": "Charlotte Baglioni",
+  "source_url": "https://polyhaven.com/a/bark_willow_02",
+  "license_url": "https://polyhaven.com/license",
+  "source_resolution": [
+    2048,
+    2048
+  ],
+  "physical_scale_m": [
+    2.15,
+    2.15
+  ],
+  "physical_scale_note": "API info dimensions are approximately2150mm square; asset page rounds to2.2m. Grooves run along image V. This is a willow bark scan used as restrained surface relief, not an assertion about the original oak species.",
+  "asset_id": "bark_willow_02",
+  "license": "CC0-1.0",
+  "retrieved_utc_date": "2026-11-24",
+  "files": [
+    {
+      "filename": "bark_willow_02_diff_2k.png",
+      "channel": "color_srgb",
+      "download_url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/bark_willow_02/bark_willow_02_diff_2k.png",
+      "sha256": "983f41b05126abc35bafc1fb90a2c42a38f3a83e41f55415eee47995151fb756",
+      "bytes": 23374710,
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "modified": false
+    },
+    {
+      "filename": "bark_willow_02_nor_gl_2k.png",
+      "channel": "normal_opengl_noncolor",
+      "download_url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/bark_willow_02/bark_willow_02_nor_gl_2k.png",
+      "sha256": "d8bb42ffd6e161b60d9958bc5eae548ecc7575a1fa68bb8aa600bf5c4b877aa4",
+      "bytes": 23612311,
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "modified": false
+    },
+    {
+      "filename": "bark_willow_02_rough_2k.png",
+      "channel": "roughness_noncolor",
+      "download_url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/bark_willow_02/bark_willow_02_rough_2k.png",
+      "sha256": "136f18746d5e02abda272442c4be7cc7c4226ecc4a1e69ea830dc734880b6641",
+      "bytes": 9797335,
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "modified": false
+    }
+  ],
+  "visual_review": "Inspected source color; no added geometry, alpha cutouts or displacement is authorized by sourcing."
+}

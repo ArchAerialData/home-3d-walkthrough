@@ -1,0 +1,194 @@
+{
+  "passed": true,
+  "url": "https://home-walkthrough-dg-2026.mellybih.chatgpt.site/",
+  "anonymous": true,
+  "rendering_test": false,
+  "controls_test": false,
+  "real_device_test": false,
+  "scope": "Sequential HTTP status and exact delivered asset hashes only; no renderer was started.",
+  "checks": [
+    {
+      "path": "/",
+      "status": 200,
+      "pass": true,
+      "current_bundle": true
+    },
+    {
+      "path": "assets/scene-meta.json",
+      "status": 200,
+      "bytes": 938103,
+      "sha256": "b57444b2a548e379d411de653031bacae31b4998701d59a124b88cd035279d57",
+      "pass": true
+    },
+    {
+      "path": "THIRD-PARTY-NOTICES.txt",
+      "status": 200,
+      "bytes": 21865,
+      "sha256": "f3bc12d2b8edd062d90810eae161ea9bb105801e7670333093502a4f011b5dfc",
+      "pass": true
+    },
+    {
+      "path": "assets/index-CoEdvEwB.js",
+      "status": 200,
+      "bytes": 787482,
+      "sha256": "536dbf281cb6138606d145d086799ab9fe2de086aef269f80423ca24d9701622",
+      "pass": true
+    },
+    {
+      "path": "assets/index-DHuAIQCG.css",
+      "status": 200,
+      "bytes": 11738,
+      "sha256": "896b1fe809769ff31ad174c2fa260645c77afb33485efe22863a675e2914920d",
+      "pass": true
+    },
+    {
+      "path": "assets/house-mobile.glb",
+      "status": 200,
+      "bytes": 14247628,
+      "sha256": "6358e2182d798f3d8f82dffbe7d15f84c0ec0f4a84a82b1261eb3edcf2daefc7",
+      "pass": true
+    },
+    {
+      "path": "assets/daylight.hdr",
+      "status": 200,
+      "bytes": 222185,
+      "sha256": "1791fc8951288e79d184469340b08300361de99e9843f0bbc12a844de3bd1030",
+      "pass": true
+    },
+    {
+      "path": "assets/captain-toad.glb",
+      "status": 200,
+      "bytes": 465564,
+      "sha256": "f4a2720ca34f8683c3b8d56094c12c8fc280967e74153968d7eae0ecfb272c9b",
+      "pass": true
+    },
+    {
+      "path": "assets/caillou-tv.glb",
+      "status": 200,
+      "bytes": 253700,
+      "sha256": "f198c55e11ee31150d59b4bf06e5401a8e9a5fe6cb26e22e3994913472510890",
+      "pass": true
+    },
+    {
+      "path": "assets/caillou-bottles.glb",
+      "status": 200,
+      "bytes": 350668,
+      "sha256": "b67cb9c79ef7b1717176f70c91258a3d22ced30a46b31e6bae8208fcc7f1f39a",
+      "pass": true
+    },
+    {
+      "path": "assets/caillou-exterior-doors.glb",
+      "status": 200,
+      "bytes": 235448,
+      "sha256": "34203dd14c084579fc9e52d48c2ab0aeaaccc99e36291ff1583c5510a1878888",
+      "pass": true
+    },
+    {
+      "path": "assets/caillou-patio.glb",
+      "status": 200,
+      "bytes": 4131448,
+      "sha256": "efd0d6fbda5dcf33e316d53173011a6352e252eeb24ed2775d7bb9e0b9779bea",
+      "pass": true
+    },
+    {
+      "path": "assets/caillou-lexus.glb",
+      "status": 200,
+      "bytes": 12624324,
+      "sha256": "a3e0e58e6eaee135fbcbf879cb8b33b5095dfb59b2c8dda0fbfb487efd321a26",
+      "pass": true
+    },
+    {
+      "path": "assets/neighborhood-context.glb",
+      "status": 200,
+      "bytes": 978004,
+      "sha256": "533963c601399bfde823985f76e8971ad96cde91a66bbef4dcc3198648fb573d",
+      "pass": true
+    },
+    {
+      "path": "assets/bailey_v1.glb",
+      "status": 200,
+      "bytes": 6878532,
+      "sha256": "ec5164fe125b25cb42292e555e23f5088129d902e835b5f209521e42ae820ed4",
+      "pass": true
+    },
+    {
+      "path": "assets/bailey_v2.glb",
+      "status": 200,
+      "bytes": 6649024,
+      "sha256": "366e957b37f2622d653f85872da929d931d533abc1bfdfcedb30cf826e456656",
+      "pass": true
+    },
+    {
+      "path": "assets/bailey_v3.glb",
+      "status": 200,
+      "bytes": 7244496,
+      "sha256": "fed451f5339523270aeea426af18781d78b9460d842a66c7c641309246fb9ca6",
+      "pass": true
+    },
+    {
+      "path": "assets/clarity/oak-805034bb5f3e.png",
+      "status": 200,
+      "bytes": 477947,
+      "sha256": "805034bb5f3ed9350a6b0c4ac8e2c9431bb5624cd8cf39e86ec4e938bfb530b9",
+      "pass": true
+    },
+    {
+      "path": "assets/clarity/marble-23bdea9d1814.jpg",
+      "status": 200,
+      "bytes": 91278,
+      "sha256": "23bdea9d1814dbae817596c6fcd935bd87a6a978568fb939abf0ef103d07c3ca",
+      "pass": true
+    },
+    {
+      "path": "assets/clarity/honey-36df8cb579ac.jpg",
+      "status": 200,
+      "bytes": 101518,
+      "sha256": "36df8cb579ac4537f4139eed508b71b8443a13f2be3057a57f4ecafbfd5ae07c",
+      "pass": true
+    },
+    {
+      "path": "assets/clarity/walnut-b9dfeb42c3bf.jpg",
+      "status": 200,
+      "bytes": 94619,
+      "sha256": "b9dfeb42c3bf414816e409e9bed816c49bf565e836652093c07097c64ac90fcf",
+      "pass": true
+    },
+    {
+      "path": "assets/clarity/rug-d569b8439603.jpg",
+      "status": 200,
+      "bytes": 45580,
+      "sha256": "d569b8439603d15a790823cc451c274a9d3df12b94f52de621669115b402435f",
+      "pass": true
+    },
+    {
+      "path": "assets/clarity/boucle-0c2be9c95af8.jpg",
+      "status": 200,
+      "bytes": 38422,
+      "sha256": "0c2be9c95af80cc26eb1b4a49381765392ab6ccf1711a7e5c93c08cfeb36f941",
+      "pass": true
+    },
+    {
+      "path": "assets/clarity/weave-00c4ca9d893e.jpg",
+      "status": 200,
+      "bytes": 40731,
+      "sha256": "00c4ca9d893e8fc21ac76ea3068b7f575af07ec75d38d17c3d2797f3665e24c3",
+      "pass": true
+    },
+    {
+      "path": "assets/clarity/botanical-4f03e1c82988.jpg",
+      "status": 200,
+      "bytes": 193351,
+      "sha256": "4f03e1c829882f083998b49296bad0a93affc6ec7eeaea595e3ca3cc6fddb7c0",
+      "pass": true
+    },
+    {
+      "path": "assets/navigation-C0TeetGp.js",
+      "status": 200,
+      "bytes": 3093,
+      "sha256": "e84efd78242820e0e2bfa8daa345f128ae305de5a52637df0bb0ab43a985ad21",
+      "pass": true
+    }
+  ],
+  "started_at": "2026-11-27T04:11:20.561Z",
+  "finished_at": "2026-11-27T04:11:24.973Z"
+}

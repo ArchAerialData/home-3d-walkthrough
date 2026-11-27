@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "seed": 20261124,
+  "source": "reference/original-walkthrough/index.html",
+  "output": "build/extract",
+  "viewport": { "width": 1440, "height": 900 },
+  "styles": ["oxblood_olive", "teal_rust", "sage_sand"]
+}

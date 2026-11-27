@@ -1,0 +1,152 @@
+<!doctype html>
+
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+
+  <meta name="theme-color" content="#172126" />
+
+  <meta name="description" content="Step inside and explore every room of the home. Made for phones and desktops." />
+
+  <link rel="canonical" href="https://home-walkthrough-dg-2026.mellybih.chatgpt.site/" />
+
+  <meta property="og:url" content="https://home-walkthrough-dg-2026.mellybih.chatgpt.site/" />
+
+  <meta property="og:title" content="Home — Interactive Walkthrough" />
+
+  <meta property="og:description" content="Step inside and explore every room. Made for phones and desktops." />
+
+  <title>Home — Interactive Walkthrough</title>
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23172126'/%3E%3Cpath d='M14 30 32 14 50 30v22H37V37H27v15H14Z' fill='none' stroke='%23fff' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E" />
+
+</head>
+
+<body>
+
+  <main id="app" aria-label="Interactive home walkthrough">
+
+    <canvas id="viewer" tabindex="0" aria-label="3D home. Drag to look around. Use WASD or arrow keys to walk, or the touch movement control."></canvas>
+
+    <div id="loading" class="loading" role="status" aria-live="polite">
+
+      <div class="loading-mark" aria-hidden="true">H</div>
+
+      <h1>Step inside.</h1>
+
+      <p id="loading-label">Preparing your walkthrough</p>
+
+      <div class="progress-track"><div id="loading-progress"></div></div>
+
+      <button id="retry" class="text-button" hidden>Try again</button>
+
+    </div>
+
+    <div id="interface" hidden>
+
+      <header class="top-controls">
+
+        <button id="room-button" class="location" aria-label="Choose a room" aria-haspopup="dialog">
+
+          <span class="wordmark">HOME</span><span id="room-name">Living room</span>
+
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>
+
+        </button>
+
+        <button id="menu-toggle" class="icon-button" aria-label="Open viewer menu" aria-haspopup="dialog" aria-expanded="false">
+
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14" /></svg>
+
+        </button>
+
+      </header>
+
+      <div id="hint" class="hint">Drag to look · WASD to walk · Tap a door to open or close</div>
+
+      <div id="joystick" class="joystick" role="button" tabindex="0" aria-label="Movement control. Drag to walk, or use arrow keys.">
+
+        <span class="joystick-cross" aria-hidden="true"></span><span id="joystick-knob" class="joystick-knob" aria-hidden="true"></span>
+
+      </div>
+
+      <nav class="mode-control" aria-label="Viewing mode">
+
+        <button id="mode-walk" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="13" cy="4" r="2" /><path d="m10 21 2-7 3 3 1 4M7 12l2-5 4 1 3 4h3M12 8l-1 6-4 4" /></svg>Explore</button>
+
+        <button id="mode-orbit" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 5v8l-8 5-8-5V8Zm-8 5 8 5 8-5M12 13v8" /></svg>Orbit</button>
+
+      </nav>
+
+      <button id="door-action" class="door-action" hidden>Open door</button>
+
+      <button id="enter-car" class="door-action car-entry" hidden aria-label="Enter Lexus" aria-keyshortcuts="E"><span><strong>Enter Lexus</strong><small class="keyboard-copy">Press E or click to get in</small><small class="touch-copy">Tap to get in and drive</small></span><kbd class="keyboard-copy">E</kbd></button>
+
+      <section id="drive-controls" aria-label="Driving controls" hidden>
+
+        <div class="drive-guide" id="drive-guide"><strong id="drive-view-name">Chase camera</strong><span id="drive-guide-text"></span></div><div class="drive-info"><span id="drive-speed">0 mph</span><button id="drive-collapse" aria-expanded="true" aria-controls="drive-guide drive-pedals">Hide controls</button><button id="drive-view" aria-keyshortcuts="C"><kbd class="keyboard-copy">C</kbd> <span id="drive-view-label">First-person view</span></button><button id="center-look" aria-keyshortcuts="R" hidden><kbd class="keyboard-copy">R</kbd> Center view</button><button id="exit-car" aria-keyshortcuts="E"><kbd class="keyboard-copy">E</kbd> Park &amp; exit</button><button id="reset-car">Reset car</button></div>
+
+        <div class="drive-pedals" id="drive-pedals"><button data-drive="left" aria-label="Steer left"><kbd class="keyboard-copy">A</kbd><span>Left</span></button><button data-drive="right" aria-label="Steer right"><kbd class="keyboard-copy">D</kbd><span>Right</span></button><button data-drive="reverse"><kbd class="keyboard-copy">S</kbd><span>Reverse</span></button><button data-drive="brake"><kbd class="keyboard-copy">Space</kbd><span>Brake</span></button><button data-drive="forward"><kbd class="keyboard-copy">W</kbd><span>Drive</span></button></div>
+
+      </section>
+
+    </div>
+
+    <dialog id="viewer-menu" aria-labelledby="menu-title">
+
+      <div class="menu-heading"><h2 id="menu-title">Make yourself at home.</h2><button id="menu-close" class="close-button" aria-label="Close menu">×</button></div>
+
+      <label class="field-label" for="room-select">Go to a room</label>
+
+      <button id="drive-menu" class="drive-menu">Drive the Lexus</button>
+
+      <div class="select-wrap"><select id="room-select"></select></div>
+
+        <label class="field-label" for="time-select">Time of day</label>
+
+        <div class="select-wrap"><select id="time-select"><option value="day">Day</option><option value="night">Night · outdoor lights on</option></select></div>
+
+        <div id="layout-controls" hidden>
+
+        <label class="field-label" for="style-select">Layout &amp; finishes</label>
+
+        <div class="select-wrap"><select id="style-select"></select></div>
+
+        <p id="style-caption" class="menu-note"></p>
+
+      </div>
+
+      <div class="menu-actions"><button id="reset-view">Reset view</button><button id="fullscreen">Full screen</button><button id="share-link">Copy link</button><button id="help-toggle" aria-expanded="false" aria-controls="help-content">How to explore</button></div>
+
+      <p class="menu-note">Captain Toad roams the yard and house. <button id="toad-toggle" aria-pressed="true">Banish Toad</button> <button id="toad-sound" aria-pressed="true">Mute Toad sounds</button></p>
+
+      <p class="menu-note"><a href="https://skfb.ly/pqost" target="_blank" rel="noopener">Mario Kart Tour - Captain Toad</a> by Dola · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Scale, materials and animations adapted.</p>
+
+      <div id="help-content" hidden>
+
+        <p><strong>On your phone</strong><br>Drag the scene to look. Move with the thumb control. In Orbit, drag to rotate and pinch to zoom.</p>
+
+        <p><strong>On your computer</strong><br>Drag to look. Use WASD or arrow keys to walk, and Shift to move faster. In Orbit, drag to rotate, scroll to zoom, and right-drag to pan.</p>
+
+        <p>Tap a swinging door to open or close it. Use the room menu to jump to another space.</p>
+
+        <p><strong>Drive the Lexus</strong><br>Choose Drive the Lexus in this menu, or approach the car. WASD or arrow keys steer and accelerate; S/down brakes into reverse. Space brakes, E parks and exits. On phones, hold the steering and pedal buttons together. Drive on roads and grass; solid structures remain blocked. C or First-person view switches cameras. Drag the view to look around; R or Center view faces forward. The nearby Enter Lexus prompt shows E on keyboard or a tap action on touch screens. Reset car returns to the driveway.</p>
+
+      </div>
+
+    </dialog>
+
+    <div id="toast" role="status" aria-live="polite"></div>
+
+  </main>
+
+  <script type="module" src="/src/main.js"></script>
+
+</body>
+
+</html>
+

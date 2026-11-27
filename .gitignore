@@ -22,3 +22,9 @@ Thumbs.db
 desktop.ini
 *.swp
 .idea/
+
+# Local authentication and tooling state
+.env
+.env.*
+!.env.example
+.sites-runtime/

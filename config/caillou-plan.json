@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "singleDisplay": true,
+  "exteriorDoors": true,
+  "id": "caillou",
+  "label": "Caillou's Plan",
+  "caption": "A giant GTA VI TV, a relaxed seating corner, and a few bottles to discover.",
+  "baseStyle": 0,
+  "hideSourceIds": ["source.mesh.000502", "source.mesh.000516", "source.mesh.000531", "source.mesh.000532"],
+  "asset": "caillou",
+  "defaultWalkPose": {
+    "frame": "html_feet",
+    "eye": [4.7059814395059405, 5.4, 16.749],
+    "yaw": -1.6031915808863018,
+    "pitch": -0.0028999207465872827,
+    "fov": 72,
+    "referenceAspect": 0.9964285714285714
+  },
+  "cameraProvenance": {
+    "reference": "User-selected TV-facing in-app browser view and attached screenshot, November 24, 2026.",
+    "method": "Known TV front-face corners projected at original eye height and FOV; constrained to original navigation clearance.",
+    "viewport": [837, 840],
+    "measuredTvCornersPixels": [[202,352],[575,353],[575,564],[203,565]],
+    "maxFittedCornerErrorPixels": 2.069,
+    "note": "Visual reconstruction, not a direct read of the browser's internal camera state. Narrow viewports retain the same position/orientation and horizontal framing."
+  }
+}

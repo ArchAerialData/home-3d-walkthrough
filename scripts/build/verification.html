@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Original / Blender extraction comparison</title>
+  <style>
+    :root { color-scheme: dark; font: 15px/1.4 system-ui, sans-serif; background: #14191e; color: #edf1f4; }
+    * { box-sizing: border-box; }
+    body { margin: 0; height: 100dvh; display: flex; flex-direction: column; }
+    header { padding: 12px 16px; border-bottom: 1px solid #48515a; }
+    h1 { font-size: 18px; margin: 0 0 8px; }
+    .controls { display: flex; gap: 10px 20px; flex-wrap: wrap; align-items: end; }
+    label { display: grid; gap: 3px; font-size: 14px; }
+    select, button { font: inherit; color: inherit; background: #252e36; border: 1px solid #70808e; padding: 8px 12px; min-height: 44px; border-radius: 5px; }
+    button { cursor: pointer; } button:disabled { cursor: default; opacity: .5; }
+    .door-controls { margin-top: 8px; } #door-note { margin: 4px 0 0; color: #dfc895; font-size: 13px; }
+    #status { color: #bccedc; margin: 8px 0 0; font-size: 13px; }
+    #status.error { color: #ffb1a6; }
+    #views { display: grid; grid-template-columns: 1fr 1fr; flex: 1; min-height: 0; gap: 2px; background: #55616b; }
+    .pane { display: flex; flex-direction: column; min-height: 0; min-width: 0; background: #14191e; }
+    .pane h2 { font-size: 14px; font-weight: 600; margin: 0; padding: 7px 12px; }
+    iframe { border: 0; width: 100%; flex: 1; min-height: 0; pointer-events: none; background: #bfd9ee; }
+    footer { padding: 7px 14px; font-size: 12px; color: #bdc8d0; }
+    #views[data-display="original"], #views[data-display="blender"] { grid-template-columns: 1fr; }
+    #views[data-display="original"] .blender, #views[data-display="blender"] .original { display: none; }
+    @media (max-width: 620px) { header { padding: 8px; } h1 { font-size: 16px; } .controls { gap: 6px; } select { max-width: 100%; } #views { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; } #views[data-display="original"], #views[data-display="blender"] { grid-template-rows: 1fr; } footer { font-size: 11px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Original / Blender extraction comparison</h1>
+    <div class="controls">
+      <label>Review asset<select id="asset" aria-label="Review asset"><option value="baseline">Original-material baseline</option><option value="mobile">First PBR pass · mobile</option><option value="master">First PBR pass · desktop</option><option value="refined_mobile">Refined materials · mobile</option><option value="refined_desktop">Refined materials · desktop</option></select></label>
+      <label>Lighting<select id="lighting" aria-label="Lighting"><option value="source">Original lighting</option><option value="daylight">Refined daylight</option></select></label>
+      <label>Contact shading<select id="contact-ao" aria-label="Contact shading"><option value="on">Enabled</option><option value="off">Disabled</option></select></label>
+      <label>Layout<select id="style" aria-label="Layout">
+        <option value="0">Oxblood &amp; Olive</option><option value="1">Teal &amp; Rust</option><option value="2">Sage &amp; Sand</option>
+      </select></label>
+      <label>Matched camera<select id="camera" aria-label="Matched camera"></select></label>
+      <label>Display<select id="display" aria-label="Display"><option value="both">Side by side</option><option value="original">Original only</option><option value="blender">Blender only</option></select></label>
+    </div>
+    <div class="controls door-controls">
+      <label>Existing door<select id="door" aria-label="Existing door" disabled><option>No door clips loaded</option></select></label>
+      <button id="toggle-door" type="button" disabled>Close selected door</button>
+      <button id="reset-doors" type="button" disabled>Restore original door poses</button>
+    </div>
+    <p id="door-note">The original remains unchanged; door controls exercise the Blender animation clips.</p>
+    <p id="status" role="status">Loading the frozen source and Blender roundtrip…</p>
+  </header>
+  <main id="views" data-display="both">
+    <section class="pane original"><h2>Original HTML · seeded baseline</h2><iframe id="original" title="Original source scene" src="/build/extract/original.seeded.html"></iframe></section>
+    <section class="pane blender"><h2 id="asset-heading">Blender 5.3 · exported geometry and PBR materials</h2><iframe id="blender" title="Blender roundtrip scene" src="/build/extract/original.seeded.html"></iframe></section>
+  </main>
+  <footer id="review-note">Matched source lighting and cameras. Original bump/shadow/render flags are restored where glTF has no equivalent. This checks extraction fidelity; detail upgrades are not applied.</footer>
+  <script type="module" src="/scripts/build/verification.js"></script>
+</body>
+</html>
